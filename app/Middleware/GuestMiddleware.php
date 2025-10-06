@@ -2,16 +2,12 @@
 
 namespace App\Middleware;
 
-use Core\Middleware;
-
-class GuestMiddleware extends Middleware
+class GuestMiddleware
 {
-    public function handle(): bool
+    public function handle()
     {
-        if (isset($_SESSION['user_id'])) {
-            $this->redirect('/dashboard');
-            return false;
+        if (auth()->check()) {
+            redirect('/dashboard');
         }
-        return true;
     }
 }

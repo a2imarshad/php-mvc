@@ -47,54 +47,51 @@
                 <li class="nav-main-heading">Utama</li>
 
                 <li class="nav-main-item">
-                    <a class="nav-main-link <?= isActive('dashboard') ?>" href="<?= url('dashboard') ?>">
+                    <a class="nav-main-link <?= is_active('dashboard') ?>" href="<?= route('dashboard') ?>">
                         <i class="nav-main-link-icon fa fa-location-arrow"></i>
                         <span class="nav-main-link-name">Dashboard</span>
                     </a>
                 </li>
-
-                <li class="nav-main-heading">Tuntutan</li>
-
-                <li class="nav-main-item <?= isOpen(['travels', 'travel-records']) ?>">
+                <li class="nav-main-item <?= is_open(['travels.*', 'overtimes.*']) ?>">
                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                        <i class="nav-main-link-icon fa fa-car"></i>
-                        <span class="nav-main-link-name">Elaun Perjalanan</span>
+                        <i class="nav-main-link-icon fa fa-file-circle-plus"></i>
+                        <span class="nav-main-link-name">Tuntutan Baharu</span>
                     </a>
                     <ul class="nav-main-submenu">
                         <li class="nav-main-item">
-                            <a class="nav-main-link <?= isActive('travels') ?>" href="<?= url('travels') ?>">
-                                <span class="nav-main-link-name">Tuntutan Baharu</span>
+                            <a class="nav-main-link <?= is_active('travels.*') ?>" href="">
+                                <span class="nav-main-link-name">Elaun Perjalanan</span>
                             </a>
                         </li>
                         <li class="nav-main-item">
-                            <a class="nav-main-link <?= isActive('travel-records') ?>" href="<?= url('travel-records/'.now('Y')) ?>">
-                                <span class="nav-main-link-name">Rekod Tuntutan</span>
+                            <a class="nav-main-link <?= is_active('overtimes.*') ?>" href="<?= route('overtimes.index') ?>">
+                                <span class="nav-main-link-name">Elaun Lebh Masa</span>
                             </a>
                         </li>
                     </ul>
                 </li>
 
-                <li class="nav-main-item <?= isOpen(['overtimes', 'overtimes-records']) ?>">
+                <li class="nav-main-item <?= is_open(['travel-records.*', 'overtime_records.*']) ?>">
                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                        <i class="nav-main-link-icon fa fa-briefcase"></i>
-                        <span class="nav-main-link-name">Elaun Lebih Masa</span>
+                        <i class="nav-main-link-icon fa fa-list-check"></i>
+                        <span class="nav-main-link-name">Rekod Tuntutan</span>
                     </a>
                     <ul class="nav-main-submenu">
                         <li class="nav-main-item">
-                            <a class="nav-main-link <?= isActive('overtimes') ?>" href="<?= url('overtimes') ?>">
-                                <span class="nav-main-link-name">Tuntutan Baharu</span>
+                            <a class="nav-main-link <?= is_active('travel-records.*') ?>" href="">
+                                <span class="nav-main-link-name">Elaun Perjalanan</span>
                             </a>
                         </li>
                         <li class="nav-main-item">
-                            <a class="nav-main-link <?= isActive('overtime-records') ?>" href="<?= url('overtime-records/'.now('Y')) ?>">
-                                <span class="nav-main-link-name">Rekod Tuntutan</span>
+                            <a class="nav-main-link <?= is_active('overtime_records.*') ?>" href="<?= route('overtime_records.index', ['year' => now('Y')]) ?>">
+                                <span class="nav-main-link-name">Elaun Lebh Masa</span>
                             </a>
                         </li>
                     </ul>
                 </li>
 
                 <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
+                    <a class="nav-main-link" href="">
                         <i class="nav-main-link-icon fa fa-chart-column"></i>
                         <span class="nav-main-link-name">Laporan</span>
                     </a>
@@ -102,19 +99,19 @@
 
                 <li class="nav-main-heading">Kelulusan</li>
 
-                <li class="nav-main-item">
+                <li class="nav-main-item <?= is_open(['approvals.travels.*', 'approvals.overtimes.*']) ?>">
                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                         <i class="nav-main-link-icon fa fa-user-check"></i>
                         <span class="nav-main-link-name">Kelulusan Tuntutan</span>
                     </a>
                     <ul class="nav-main-submenu">
                         <li class="nav-main-item">
-                            <a class="nav-main-link" href="ma_claims.php">
+                            <a class="nav-main-link" href="">
                                 <span class="nav-main-link-name">Elaun Perjalanan</span>
                             </a>
                         </li>
                         <li class="nav-main-item">
-                            <a class="nav-main-link" href="ot_claims.php">
+                            <a class="nav-main-link <?= is_active('approvals.overtimes.*') ?>" href="<?= route('approvals.overtimes.index') ?>">
                                 <span class="nav-main-link-name">Elaun Lebih Masa</span>
                             </a>
                         </li>
@@ -140,58 +137,63 @@
                     </ul>
                 </li>
 
-                <li class="nav-main-heading">Tetapan</li>
+                <!-- <li class="nav-main-heading">Tetapan</li>
 
                 <li class="nav-main-item">
                     <a class="nav-main-link" href="report.php">
                         <i class="nav-main-link-icon fa fa-id-card"></i>
                         <span class="nav-main-link-name">Profil</span>
                     </a>
-                </li>
+                </li> -->
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-user-gear"></i>
-                        <span class="nav-main-link-name">Pengguna</span>
-                    </a>
-                </li>
+                <?php if (auth()->user()->isAdmin()) : ?>
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-calendar-check"></i>
-                        <span class="nav-main-link-name">Cuti Umum</span>
-                    </a>
-                </li>
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-user-gear"></i>
+                            <span class="nav-main-link-name">Pengguna</span>
+                        </a>
+                    </li>
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-file-word"></i>
-                        <span class="nav-main-link-name">Borang</span>
-                    </a>
-                </li>
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-calendar-check"></i>
+                            <span class="nav-main-link-name">Cuti Umum</span>
+                        </a>
+                    </li>
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-cart-shopping"></i>
-                        <span class="nav-main-link-name">Belanja Pelbagai</span>
-                    </a>
-                </li>
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-file-word"></i>
+                            <span class="nav-main-link-name">Borang</span>
+                        </a>
+                    </li>
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-file-invoice-dollar"></i>
-                        <span class="nav-main-link-name">VOT</span>
-                    </a>
-                </li>
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-cart-shopping"></i>
+                            <span class="nav-main-link-name">Belanja Pelbagai</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-file-invoice-dollar"></i>
+                            <span class="nav-main-link-name">VOT</span>
+                        </a>
+                    </li>
+                <?php endif ?>
 
                 <li class="nav-main-heading">Bantuan</li>
 
-                <li class="nav-main-item">
-                    <a class="nav-main-link" href="report.php">
-                        <i class="nav-main-link-icon fa fa-file-word"></i>
-                        <span class="nav-main-link-name">Dokumen Sokongan</span>
-                    </a>
-                </li>
+                <?php if (! auth()->user()->isAdmin()) : ?>
+                    <li class="nav-main-item">
+                        <a class="nav-main-link" href="report.php">
+                            <i class="nav-main-link-icon fa fa-file-word"></i>
+                            <span class="nav-main-link-name">Dokumen Sokongan</span>
+                        </a>
+                    </li>
+                <?php endif ?>
 
                 <li class="nav-main-item">
                     <a class="nav-main-link" href="report.php">
@@ -199,6 +201,7 @@
                         <span class="nav-main-link-name">Manual Pengguna</span>
                     </a>
                 </li>
+
 
             </ul>
         </div>

@@ -1,6 +1,4 @@
-<?php
-partials('guest-start', ['title' => 'Server Unavailable']);
-?>
+<?php $title = 'Server Unavailable' ?>
 
 <div id="page-container" class="main-content-boxed">
 
@@ -22,5 +20,3 @@ partials('guest-start', ['title' => 'Server Unavailable']);
     </main>
 
 </div>
-
-<?php partials('guest-end') ?>

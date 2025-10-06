@@ -1,6 +1,4 @@
-<?php
-partials('guest-start', ['title' => 'Page Expired']);
-?>
+<?php $title = 'Page Expired' ?>
 
 <div id="page-container" class="main-content-boxed">
 
@@ -25,5 +23,3 @@ partials('guest-start', ['title' => 'Page Expired']);
     </main>
 
 </div>
-
-<?php partials('guest-end') ?>

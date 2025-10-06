@@ -1,6 +1,4 @@
-<?php
-partials('guest-start', ['title' => 'Forbidden']);
-?>
+<?php $title = 'Forbidden' ?>
 
 <div id="page-container" class="main-content-boxed">
 
@@ -25,5 +23,3 @@ partials('guest-start', ['title' => 'Forbidden']);
     </main>
 
 </div>
-
-<?php partials('guest-end') ?>

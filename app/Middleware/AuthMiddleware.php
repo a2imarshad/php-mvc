@@ -2,16 +2,12 @@
 
 namespace App\Middleware;
 
-use Core\Middleware;
-
-class AuthMiddleware extends Middleware
+class AuthMiddleware
 {
-    public function handle(): bool
+    public function handle()
     {
-        if (! isset($_SESSION['user_id'])) {
-            $this->redirect('/login');
-            return false;
+        if (! auth()->check()) {
+            redirect('/login');
         }
-        return true;
     }
 }

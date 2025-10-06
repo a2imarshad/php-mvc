@@ -1,6 +1,4 @@
-<?php
-partials('guest-start', ['title' => 'Not Found']);
-?>
+<?php $title = 'Not Found' ?>
 
 <div id="page-container" class="main-content-boxed">
 
@@ -25,5 +23,3 @@ partials('guest-start', ['title' => 'Not Found']);
     </main>
 
 </div>
-
-<?php partials('guest-end') ?>
